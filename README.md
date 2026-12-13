@@ -233,3 +233,10 @@ submission and verification; see `test_url_validation.py`.
 - Deployer: `0x0d1e8B737614bCb563A4BaB329bC257D200B42B4`
 - `gen_getContractCode` output diffed against the committed
   `grant_milestone_verifier.py`: identical (verbatim).
+- On-chain negative test (Dec 14, 2026): `create_grant` tx
+  `0xa0507d4fc663dd0e64a6cb4e0232e2f36016adcb8213484bda1ccffb2e5b8409`
+  created `grant-1`; `submit_evidence` with
+  `https://github.com:443@attacker.example/report` was rejected
+  (tx `0x343d9bfffe61da7333282cbcc3a27d46458e3e41e112c1370d33a10f4969c681`,
+  "Evidence URL must be https on an allowed domain: github.com") and
+  the milestone stayed `OPEN` with no evidence stored.
