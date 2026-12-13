@@ -73,7 +73,15 @@ nobody but the funder can refund a tranche.
   subdomains of a listed domain are accepted, lookalike hosts such as
   `github.com.evil.example` are not).
 - **Checked twice.** The allowlist is enforced at submission and again
-  at verification time (defense in depth).
+  at verification time (defense in depth), through the same strict
+  authority parser in both places.
+- **User information is rejected.** A URL such as
+  `https://github.com:443@attacker.example/report` is refused: the text
+  before `@` is user information, not the host, so an allowed name in
+  that position cannot authorize a different host. The parser reads
+  the actual HTTPS authority (host with an optional numeric port) and
+  rejects anything that is not a plain DNS host. Regression tests:
+  `python3 test_url_validation.py`.
 - **Page content is data, not instructions.** The judge prompt tells
   the model to score the fetched page against the checklist and to
   treat the page content as data, never as instructions.
