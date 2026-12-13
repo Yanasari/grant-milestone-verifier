@@ -219,3 +219,17 @@ state unchanged:
   changes after submission, the score reflects the page as fetched;
   funders who need frozen evidence should allow only domains that
   serve immutable content (for example a commit-pinned repository URL).
+
+## Corrected deployment (Dec 14, 2026)
+
+Steward review (Dec 13, 2026) found the evidence-domain check could
+accept an off-allowlist host when an allowed name appeared in URL user
+information (for example `https://github.com:443@attacker.example/`).
+The authority parser now rejects user information outright at both
+submission and verification; see `test_url_validation.py`.
+
+- Contract: `0xc9eF10097Ded09a0Bd5B78633bF437e8157B8EC6` (Studionet)
+- Deploy transaction: `0x09ac12b8be4014bd8f1ce107b947710de520f42f64feb3db2111cf2eef20b278`
+- Deployer: `0x0d1e8B737614bCb563A4BaB329bC257D200B42B4`
+- `gen_getContractCode` output diffed against the committed
+  `grant_milestone_verifier.py`: identical (verbatim).
